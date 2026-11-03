@@ -1,212 +1,80 @@
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
+import { BuiltinWire } from './wire.js';
 
-interface ModelConfig {
-  enabled?: boolean;
-  properties?: {
-    contextWindow?: number;
-    supportsJsonSchemaOutput?: boolean;
-    inputFormat?: { supportsImage?: boolean; supportsAudio?: boolean; supportsVideo?: boolean };
-  };
-  optionSpecs?: {
-    reasoningLevel?: { values?: string[]; map?: string };
-    maxOutputTokens?: { max?: number };
-  };
-}
-
-interface CatalogRule {
-  modelMatch: string;
-  apiTypeMatch?: string;
-  baseUrlMatch?: string;
-  config: ModelConfig;
-}
-
-const release = JSON.parse(await readFile('data/builtin.json', 'utf8')) as {
-  revision: number;
-  config: {
-    providerConfigRules: {
-      templateRules: {
-        templateId: string;
-        templateNameMap: Record<string, string>;
-        config: {
-          access: { type: string; apiKeyManagementUrl: string };
-          api: { type: string; baseUrl: string };
-          builtinModelIds: string[];
-        };
-      }[];
-    };
-    modelConfigRules: {
-      modelRules: CatalogRule[];
-      modelApiRules: CatalogRule[];
-      providerSiteRules: CatalogRule[];
-      templateModelRules: { templateId: string; modelId: string; config: ModelConfig }[];
-    };
-  };
-};
-const templates = release.config.providerConfigRules.templateRules;
+const rawRelease: unknown = JSON.parse(await readFile('data/builtin.json', 'utf8'));
+const release = BuiltinWire.parse(rawRelease);
+const providers = release.config.providerConfigRules;
 const rules = release.config.modelConfigRules;
-const latest = {
-  openai: ['gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-luna', 'gpt-5.5', 'gpt-5.5-pro'],
-  anthropic: ['claude-opus-5-5', 'claude-sonnet-5-5'],
-  'zai-standard-api': ['GLM-5.2', 'GLM-5.3-FlashX'],
-  'bigmodel-standard-api': ['GLM-5.2', 'GLM-5.3-FlashX'],
-  'xiaomi-mimo': ['mimo-v2.6-pro', 'mimo-v2.6-flash', 'mimo-v2.6-pro-ultraspeed'],
-  'xiaomi-mimo-token-plan': ['mimo-v2.6-pro', 'mimo-v2.6-flash'],
-  xai: ['grok-4.7'],
-  openrouter: ['openai/gpt-6.1-sol', 'anthropic/claude-sonnet-5.5', 'z-ai/glm-5.3-flashx'],
-  'opencode-zen-responses': ['gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-luna', 'grok-4.7'],
-  'opencode-zen-messages': ['claude-opus-5-5', 'claude-sonnet-5-5', 'qwen3.8-flash'],
-  'opencode-zen-chat': ['deepseek-v4.1-flash', 'glm-5.3', 'glm-5.3-flash', 'mimo-v2.6-flash-free'],
-} as const;
 
-describe('merged provider catalog revision 35', () => {
-  it('publishes the verified model IDs through the existing templates', () => {
-    // 客户端随包34已发布不同内容，本次远端目录必须递增到35才能正常应用。
-    expect(release.revision).toBe(35);
-    expect(templates).toHaveLength(16);
-    for (const [templateId, modelIds] of Object.entries(latest)) {
-      const template = templates.find((item) => item.templateId === templateId);
-      expect(template?.config.builtinModelIds).toEqual(expect.arrayContaining([...modelIds]));
-      for (const modelId of modelIds) {
-        expect(
-          rules.templateModelRules.find(
-            (rule) => rule.templateId === templateId && rule.modelId === modelId,
-          )?.config.enabled,
-        ).toBe(true);
-      }
-    }
-  });
-
-  it('adds the separate MiMo Token Plan without replacing ordinary API models', () => {
-    const apiIndex = templates.findIndex((item) => item.templateId === 'xiaomi-mimo');
-    const api = templates[apiIndex]!;
-    const plan = templates[apiIndex + 1]!;
-    expect(api.templateNameMap).toEqual({
-      'zh-CN': 'Xiaomi MiMo API',
-      'en-US': 'Xiaomi MiMo API',
-    });
-    expect(api.config.api.baseUrl).toBe('https://api.xiaomimimo.com/anthropic');
-    expect(api.config.builtinModelIds).toEqual([
-      'mimo-v2.6-pro',
-      'mimo-v2.6-pro-ultraspeed',
-      'mimo-v2.6-flash',
-      'mimo-v2.5-pro',
-      'mimo-v2.5',
-    ]);
-    expect(plan.templateId).toBe('xiaomi-mimo-token-plan');
-    expect(plan.config.access).toEqual({
-      type: 'api-key',
-      apiKeyManagementUrl: 'https://platform.xiaomimimo.com/',
-    });
-    expect(plan.config.api).toEqual({
-      type: 'anthropic-messages',
-      baseUrl: 'https://token-plan-cn.xiaomimimo.com/anthropic',
-    });
-    expect(plan.config.builtinModelIds).toEqual(['mimo-v2.6-pro', 'mimo-v2.6-flash']);
-  });
-
-  it('adopts upstream generic limits while retaining the unknown-model reasoning policy', () => {
-    const fallback = rules.modelRules.find((rule) => rule.modelMatch === '.*')!;
-    expect(fallback.config.properties?.contextWindow).toBe(1000000);
-    expect(fallback.config.optionSpecs?.maxOutputTokens?.max).toBe(128000);
-    expect(fallback.config.optionSpecs?.reasoningLevel?.values).toEqual(['disabled']);
-  });
-
-  it('keeps new rules paired with models and avoids duplicate template identities', () => {
-    expect(rules.templateModelRules).toHaveLength(265);
-    expect(
-      templates.reduce((count, template) => count + template.config.builtinModelIds.length, 0),
-    ).toBe(265);
-    for (const template of templates) {
-      expect(new Set(template.config.builtinModelIds).size).toBe(
-        template.config.builtinModelIds.length,
-      );
-    }
-    const identities = rules.templateModelRules.map((rule) => `${rule.templateId}/${rule.modelId}`);
-    expect(new Set(identities).size).toBe(identities.length);
-    for (const rule of rules.templateModelRules) {
-      expect(
-        templates.find((template) => template.templateId === rule.templateId)?.config
-          .builtinModelIds,
-      ).toContain(rule.modelId);
-    }
-    for (const [templateId, modelIds] of Object.entries(latest)) {
-      for (const modelId of modelIds) {
-        expect(identities).toContain(`${templateId}/${modelId}`);
-      }
-    }
-    const router = templates.find((item) => item.templateId === 'openrouter')!;
-    for (const retired of [
-      'openai/gpt-5.6',
-      'qwen/qwen3.8-max',
-      'qwen/qwen3-vl-plus',
-      'qwen/qwen3-vl-flash',
-    ]) {
-      expect(router.config.builtinModelIds).not.toContain(retired);
-      expect(identities).not.toContain(`openrouter/${retired}`);
-    }
-    expect(
-      templates.find((item) => item.templateId === 'openai')?.config.builtinModelIds,
-    ).not.toContain('gpt-5.6');
-    expect(
-      templates.find((item) => item.templateId === 'minimax')?.config.builtinModelIds,
-    ).not.toContain('MiniMax-M3.1-Flash-Preview');
-    for (const templateId of [
-      'bigmodel-api',
-      'zai-api',
-      'opencode-go-chat',
-      'opencode-go-messages',
-      'opencode-go-responses',
-    ]) {
-      expect(templates.some((template) => template.templateId === templateId)).toBe(false);
-    }
-  });
-
-  it('separates GPT-6.1 reasoning from Sol/Luna and preserves Responses routing', () => {
-    for (const rule of [...rules.modelRules, ...rules.modelApiRules, ...rules.providerSiteRules]) {
-      expect(() => new RegExp(`^(?:${rule.modelMatch})$`, 'i')).not.toThrow();
-    }
-    for (const modelId of ['gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-luna']) {
-      const modelRule = rules.modelRules.findLast((rule) =>
-        new RegExp(`^(?:${rule.modelMatch})$`, 'i').test(modelId),
-      )!;
-      expect(modelRule.config.properties?.contextWindow).toBe(1050000);
-      expect(modelRule.config.optionSpecs?.maxOutputTokens?.max).toBe(128000);
-      expect(modelRule.config.optionSpecs?.reasoningLevel?.values).toContain('max');
-      expect(modelRule.config.optionSpecs?.reasoningLevel?.values).not.toContain('minimal');
-      expect(modelRule.config.optionSpecs?.reasoningLevel?.values?.includes('none')).toBe(
-        modelId !== 'gpt-6.1-sol',
-      );
-    }
-    expect(templates.find((item) => item.templateId === 'openai')?.config.api.type).toBe(
-      'openai-responses',
+describe('upstream v3.17.1 catalog revision 43', () => {
+  it('preserves the reviewed upstream content with only account providers removed', () => {
+    // 用户裁决改为完整上游目录；固定 a60ba6a7 的 JSON 仅删除两组账号规则。
+    // 内容指纹同时保护顺序、参数映射和历史兼容规则，不能重新套用 revision 35 的裁剪。
+    expect(release.revision).toBe(43);
+    expect(createHash('sha256').update(JSON.stringify(rawRelease)).digest('hex')).toBe(
+      '864d0e3c68ed252c16ad18381a39f921102f38ecade0a341f602419f1b676f70',
     );
-    const mapping = rules.providerSiteRules.findLast(
-      (rule) =>
-        rule.apiTypeMatch === 'anthropic-messages' &&
-        new RegExp(`^(?:${rule.modelMatch})$`, 'i').test('openai/gpt-6-luna'),
-    )?.config.optionSpecs?.reasoningLevel?.map;
-    // OpenRouter的Messages适配必须把none映射为关闭思考，不能透传原厂Responses字段。
-    expect(mapping).toContain('disabled');
-    expect(mapping).toContain('output_config');
-    expect(mapping).not.toContain('"reasoning"');
+    expect(providers.providerRules).toEqual([]);
+    expect(rules.builtinProviderModelRules).toEqual([]);
   });
 
-  it('publishes FlashX visual capabilities and site-specific token limits', () => {
-    const flashx = rules.modelRules.findLast((rule) =>
-      new RegExp(`^(?:${rule.modelMatch})$`, 'i').test('GLM-5.3-FlashX'),
-    )!;
-    expect(flashx.config.properties?.inputFormat?.supportsImage).toBe(true);
-    expect(flashx.config.properties?.inputFormat?.supportsVideo).toBe(true);
-    const omni = rules.modelRules.findLast((rule) =>
-      new RegExp(`^(?:${rule.modelMatch})$`, 'i').test('qwen3.8-omni-flash'),
-    )!;
-    expect(omni.config.properties?.contextWindow).toBe(1000000);
-    expect(omni.config.optionSpecs?.maxOutputTokens?.max).toBe(131072);
-    const routerGrok = rules.templateModelRules.find(
-      (rule) => rule.templateId === 'openrouter' && rule.modelId === 'x-ai/grok-4.7',
-    )!;
-    expect(routerGrok.config.properties?.contextWindow).toBe(500000);
-    expect(routerGrok.config.optionSpecs?.maxOutputTokens?.max).toBe(450000);
+  it('retains API-key plans and the upstream template order', () => {
+    const ids = providers.templateRules.map(
+      (template: { templateId: string }) => template.templateId,
+    );
+    expect(ids).toHaveLength(34);
+    expect(ids.slice(0, 4)).toEqual([
+      'zai-api',
+      'zai-standard-api',
+      'bigmodel-api',
+      'bigmodel-standard-api',
+    ]);
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        'kimi-code-cn',
+        'kimi-code-intl',
+        'minimax-m-plan-cn',
+        'qwen-coding-plan-cn',
+        'volcengine-agent-plan',
+        'stepfun-step-plan',
+        'siliconflow-cn',
+        'opencode-go-chat',
+        'opencode-go-messages',
+        'opencode-go-responses',
+      ]),
+    );
+  });
+
+  it('covers every selectable model without dropping upstream compatibility entries', () => {
+    const modelRules = rules.templateModelRules as { templateId: string; modelId: string }[];
+    const identities = modelRules.map((rule) => `${rule.templateId}/${rule.modelId}`);
+    expect(modelRules).toHaveLength(316);
+    expect(new Set(identities).size).toBe(identities.length);
+    const members = (
+      providers.templateRules as { templateId: string; config: { builtinModelIds: string[] } }[]
+    ).flatMap((template) =>
+      template.config.builtinModelIds.map((modelId) => `${template.templateId}/${modelId}`),
+    ) as string[];
+    expect(members).toHaveLength(314);
+    expect(new Set(members).size).toBe(members.length);
+    for (const member of members) expect(identities).toContain(member);
+    expect(identities.filter((id) => !members.includes(id)).sort()).toEqual([
+      'bigmodel-api/GLM-5-Turbo',
+      'zai-api/GLM-5-Turbo',
+    ]);
+  });
+
+  it('keeps model and request matcher expressions executable', () => {
+    for (const rule of [
+      ...(rules.modelRules as { modelMatch: string }[]),
+      ...(rules.modelApiRules as { modelMatch: string }[]),
+      ...(rules.providerSiteRules as { modelMatch: string }[]),
+    ] as { modelMatch: string; apiTypeMatch?: string; baseUrlMatch?: string }[]) {
+      for (const expression of [rule.modelMatch, rule.apiTypeMatch, rule.baseUrlMatch]) {
+        if (expression) expect(() => new RegExp(`^(?:${expression})$`, 'i')).not.toThrow();
+      }
+    }
   });
 });

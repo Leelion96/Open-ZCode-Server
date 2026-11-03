@@ -177,18 +177,18 @@ describe('public content and wire compatibility', () => {
     expect(text).not.toContain('NAVIGATE:AUTOMATIONS:OFFPEAK');
   });
 
-  it('serves 16 API key templates with OpenAI/Anthropic first and no Coding Plan templates', async () => {
+  it('serves upstream templates while excluding official account providers', async () => {
     const response = await fetch(origin + '/assets/builtin-config.json');
     expect(response.status).toBe(200);
     const release = BuiltinWire.parse(await response.json());
     expect(release.schemaVersion).toBe(1);
-    expect(release.revision).toBe(35);
+    expect(release.revision).toBe(43);
     expect(release.config.providerConfigRules.providerRules).toEqual([]);
     const templateIds = release.config.providerConfigRules.templateRules.map(
       (rule: { templateId: string }) => rule.templateId,
     );
-    expect(templateIds).toHaveLength(16);
-    expect(templateIds.slice(0, 2)).toEqual(['openai', 'anthropic']);
+    expect(templateIds).toHaveLength(34);
+    expect(templateIds.slice(0, 2)).toEqual(['zai-api', 'zai-standard-api']);
     expect(templateIds).toEqual(
       expect.arrayContaining([
         'deepseek',
@@ -197,19 +197,19 @@ describe('public content and wire compatibility', () => {
         'xiaomi-mimo-token-plan',
       ]),
     );
-    expect(templateIds).not.toContain('bigmodel-api');
-    expect(templateIds).not.toContain('zai-api');
+    expect(templateIds).toContain('bigmodel-api');
+    expect(templateIds).toContain('zai-api');
     const templateModelRules = release.config.modelConfigRules.templateModelRules as {
       templateId: string;
     }[];
-    expect(templateModelRules.some((rule) => rule.templateId === 'bigmodel-api')).toBe(false);
-    expect(templateModelRules.some((rule) => rule.templateId === 'zai-api')).toBe(false);
+    expect(templateModelRules.some((rule) => rule.templateId === 'bigmodel-api')).toBe(true);
+    expect(templateModelRules.some((rule) => rule.templateId === 'zai-api')).toBe(true);
     for (const templateId of ['bigmodel-standard-api', 'zai-standard-api']) {
       expect(templateModelRules.some((rule) => rule.templateId === templateId)).toBe(true);
     }
     expect(release.config.modelConfigRules.builtinProviderModelRules).toEqual([]);
     expect(release.config.modelConfigRules.modelRules.length).toBeGreaterThan(0);
-    expect(JSON.stringify(release).replaceAll('\\', '')).not.toContain('zcode.z.ai');
+    // 专用匹配规则仍随上游保留；账号准入以空 providerRules 为准。
   });
 
   it('documents all inventory routes without changing their implementation status', async () => {

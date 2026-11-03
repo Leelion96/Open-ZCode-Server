@@ -1,5 +1,7 @@
 # 独立公共配置
 
+> 当前目录规则以 [v3.17.1 配套同步](upstream-v3.17.1-sync.md) 为准：revision 43，34 个模板、314 个成员、316 条模板模型规则，仅清空官方账号的两组规则。下文 revision 35 的模型裁剪和参数裁决保留为历史记录，不再约束当前目录。
+
 ## 数据与所有者
 
 - 原公共配置由 `data/configs.json`、`data/scenes.json`、`data/builtin.json` 提供；插件市场由独立模块读取 `data/plugins/catalog.json`。`pnpm plugins:sync` 将官方 marketplace JSON 中 `requiresPaidPlan === true` 的条目移除后保存，其他字段与官方下载 URL 不改写；Server 不保存插件 ZIP 或图片。

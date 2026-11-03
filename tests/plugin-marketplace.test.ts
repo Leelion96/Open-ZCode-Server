@@ -35,10 +35,13 @@ describe('filtered official plugin marketplace', () => {
     expect(response.status).toBe(200);
     expect(response.headers.get('cache-control')).toBe('no-cache');
     expect(body).toEqual(snapshot);
-    expect(catalog.plugins).toHaveLength(33);
+    expect(catalog.plugins).toHaveLength(38);
     expect(catalog.plugins.map((plugin) => plugin.name)).toEqual(
       expect.arrayContaining([
-        'zcode-context',
+        'godot',
+        'blender',
+        'unity',
+        'jev-decisions',
         'jupyter-notebook',
         'typst-workbench',
         'zotero',
@@ -65,7 +68,7 @@ describe('filtered official plugin marketplace', () => {
     const network = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
     try {
       const loaded = await loadCatalog(resolve('data/plugins/catalog.json'));
-      expect(loaded.plugins).toHaveLength(33);
+      expect(loaded.plugins).toHaveLength(38);
       expect(network).not.toHaveBeenCalled();
     } finally {
       network.mockRestore();

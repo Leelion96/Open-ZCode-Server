@@ -9,6 +9,12 @@
     "name": "Z.ai",
     "url": "https://z.ai"
   },
+  "unlistedPlugins": [
+    {
+      "name": "openpencil",
+      "source": "./external_plugins/openpencil"
+    }
+  ],
   "plugins": [
     {
       "name": "cloudbase-skills",
@@ -78,8 +84,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/github/0.1.3/plugin.zip",
-        "sha256": "145c3b37d2527f3ba69cf200694e01629db22ac42e33011c0ded67b3d2a96755",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/github/0.1.4/plugin.zip",
+        "sha256": "cf6b899331709398421b670e61f6cb2cb2aaefc31fae95330da66a9cfecdc8fe",
         "path": "github"
       },
       "description": "GitHub CLI workflows for commits, pull requests, issues, releases, Actions, repositories, Codespaces, and other GitHub resources.",
@@ -87,7 +93,7 @@
         "en": "GitHub CLI workflows for commits, pull requests, issues, releases, Actions, repositories, Codespaces, and other GitHub resources.",
         "zh-CN": "基于 GitHub CLI 的 GitHub 工作流，覆盖提交、Pull Request、Issue、Release、Actions、仓库、Codespaces 等资源。"
       },
-      "version": "0.1.3",
+      "version": "0.1.4",
       "author": {
         "name": "Z.ai",
         "url": "https://z.ai"
@@ -107,9 +113,9 @@
       "publisherType": "official",
       "componentTypes": ["skill"],
       "_artifact": {
-        "path": "plugins/github/0.1.3/plugin.zip",
-        "sha256": "145c3b37d2527f3ba69cf200694e01629db22ac42e33011c0ded67b3d2a96755",
-        "size": 30292
+        "path": "plugins/github/0.1.4/plugin.zip",
+        "sha256": "cf6b899331709398421b670e61f6cb2cb2aaefc31fae95330da66a9cfecdc8fe",
+        "size": 30310
       }
     },
     {
@@ -117,8 +123,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/video2code/0.6.0/plugin.zip",
-        "sha256": "9cbb927f5f039b28f93be35cbec3166792246fddf5ec58e16dfad6a38a07a5b7",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/video2code/0.6.1/plugin.zip",
+        "sha256": "60d7711d7572e17bbb74aeb0d36a1cf1c86622aa18e657c8c8969203cef05969",
         "path": "video2code"
       },
       "description": "基于 ZCode 内置 Browser Use WebView 录制 WebM 并用 ffmpeg 转成 MP4/URL 复刻；无需 Playwright 或外部 Chromium",
@@ -126,7 +132,7 @@
         "en": "Records WebM through ZCode's built-in Browser Use WebView and converts it to MP4 with ffmpeg for video/URL replication; no Playwright or external Chromium required.",
         "zh-CN": "基于 ZCode 内置 Browser Use WebView 录制 WebM 并用 ffmpeg 转成 MP4/URL 复刻；无需 Playwright 或外部 Chromium"
       },
-      "version": "0.6.0",
+      "version": "0.6.1",
       "author": {
         "name": "Z.ai",
         "url": "https://z.ai"
@@ -137,9 +143,49 @@
       "publisherType": "official",
       "componentTypes": ["command", "skill", "hook", "mcp"],
       "_artifact": {
-        "path": "plugins/video2code/0.6.0/plugin.zip",
-        "sha256": "9cbb927f5f039b28f93be35cbec3166792246fddf5ec58e16dfad6a38a07a5b7",
-        "size": 380955
+        "path": "plugins/video2code/0.6.1/plugin.zip",
+        "sha256": "60d7711d7572e17bbb74aeb0d36a1cf1c86622aa18e657c8c8969203cef05969",
+        "size": 383012
+      }
+    },
+    {
+      "name": "autoresearch",
+      "source": {
+        "source": "url",
+        "type": "zip",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/autoresearch/0.1.0/plugin.zip",
+        "sha256": "c2592e43a94fb8ee4d797fa560430739c54c82dafe82ce49fdb3f3930caf75d7",
+        "path": "autoresearch"
+      },
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/autoresearch/icon.png",
+      "description": "Autonomous experiment loop for ZCode: set a goal, pick a mechanical metric, and let the agent iterate. It measures, keeps what works, reverts what doesn't, and repeats. Provides init/run/log experiment tools (MCP), a loop protocol skill, guardrails (frozen benchmark, checks backpressure, memory injection, Stop continuation), and static + live dashboards.",
+      "description_i18n": {
+        "en": "Autonomous experiment loop for ZCode: set a goal, pick a mechanical metric, and let the agent iterate. It measures, keeps what works, reverts what doesn't, and repeats.",
+        "zh-CN": "ZCode 自主实验循环：设定目标与机械度量，让 agent 迭代。每一轮测量、保留有效改动、回滚无效改动，如此往复。"
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "luochang212",
+        "url": "https://github.com/luochang212"
+      },
+      "category": "developer-tools",
+      "keywords": ["autoresearch", "experiment", "optimization", "loop", "benchmark", "mcp"],
+      "examplePrompts": [
+        "Run an experiment loop to make this benchmark faster without breaking the checks",
+        "Which approaches were tried so far, and why were the discarded ones rejected?"
+      ],
+      "examplePrompts_i18n": {
+        "zh-CN": [
+          "跑一个实验循环，在不破坏正确性检查的前提下把这个基准跑得更快",
+          "到目前为止试过哪些方向？被丢弃的那些为什么被丢弃？"
+        ]
+      },
+      "publisherType": "community",
+      "componentTypes": ["command", "skill", "hook", "mcp"],
+      "_artifact": {
+        "path": "plugins/autoresearch/0.1.0/plugin.zip",
+        "sha256": "c2592e43a94fb8ee4d797fa560430739c54c82dafe82ce49fdb3f3930caf75d7",
+        "size": 94952
       }
     },
     {
@@ -456,12 +502,12 @@
         "en": "Hyper3D Rodin",
         "zh-CN": "Hyper3D Rodin"
       },
-      "description": "Generate 3D models from text or reference images with Hyper3D Rodin Gen-2.5, split completed models with BANG, and retrieve results.",
+      "description": "Turn text or reference images into 3D models, split generated models into parts, and download assets for your project.",
       "description_i18n": {
-        "en": "Generate 3D models from text or reference images with Hyper3D Rodin Gen-2.5, split completed models with BANG, and retrieve results.",
-        "zh-CN": "通过文字或参考图片生成 Hyper3D Rodin Gen-2.5 三维模型，使用 BANG 拆分已完成模型，并获取生成结果。"
+        "en": "Turn text or reference images into 3D models, split generated models into parts, and download assets for your project.",
+        "zh-CN": "将文字或参考图片生成 3D 模型，把生成的模型拆分为独立部件，并下载到项目中使用。"
       },
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Deemos",
         "url": "https://hyper3d.ai"
@@ -472,18 +518,18 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/hyper3d-rodin/0.1.0/plugin.zip",
-        "sha256": "7f051284526fb8842a15b1eb1107f95aca9c306fe864dc26a889516c41131217",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/hyper3d-rodin/0.1.1/plugin.zip",
+        "sha256": "e8e6ad9cdb9142861dea6cae69324434a8928e72a51adee144674b55865a8733",
         "path": "hyper3d-rodin"
       },
-      "category": "developer-tools",
+      "category": "游戏/3D",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/hyper3d-rodin/icon.png",
       "publisherType": "official",
       "componentTypes": ["skill", "mcp"],
       "_artifact": {
-        "path": "plugins/hyper3d-rodin/0.1.0/plugin.zip",
-        "sha256": "7f051284526fb8842a15b1eb1107f95aca9c306fe864dc26a889516c41131217",
-        "size": 9741
+        "path": "plugins/hyper3d-rodin/0.1.1/plugin.zip",
+        "sha256": "e8e6ad9cdb9142861dea6cae69324434a8928e72a51adee144674b55865a8733",
+        "size": 9740
       }
     },
     {
@@ -512,39 +558,6 @@
         "path": "plugins/zcode-mcp-app-dev/0.1.1/plugin.zip",
         "sha256": "b721811b450b98f3551cd678b2f81685a810855e918e0b2b1c66fd776083777f",
         "size": 5763
-      }
-    },
-    {
-      "name": "blender",
-      "componentTypes": ["skill", "mcp", "ui"],
-      "displayName": "Blender",
-      "displayName_i18n": {
-        "en": "Blender",
-        "zh-CN": "Blender"
-      },
-      "version": "0.2.3",
-      "source": {
-        "source": "url",
-        "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/blender/0.2.3/plugin.zip",
-        "sha256": "eb99dca7cd4953519fde69365d8b5dd971f5d234a8ee548116c4f412b8e3f000",
-        "path": "blender"
-      },
-      "description": "在 ZCode 对话旁打开 Blender 场景：Agent 修改物体、材质、相机并渲染预览；面板用 Three.js 轻量浏览。",
-      "description_i18n": {
-        "en": "Edit Blender scenes with an interactive 3D panel and MCP tools.",
-        "zh-CN": "在 ZCode 对话旁打开 Blender 场景：Agent 修改物体、材质、相机并渲染预览；面板用 Three.js 轻量浏览。"
-      },
-      "category": "productivity",
-      "author": {
-        "name": "ZCode"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/blender/icon.png",
-      "publisherType": "official",
-      "_artifact": {
-        "path": "plugins/blender/0.2.3/plugin.zip",
-        "sha256": "eb99dca7cd4953519fde69365d8b5dd971f5d234a8ee548116c4f412b8e3f000",
-        "size": 587212
       }
     },
     {
@@ -581,46 +594,13 @@
       }
     },
     {
-      "name": "openpencil",
-      "componentTypes": ["skill", "mcp", "ui"],
-      "displayName": "OpenPencil",
-      "displayName_i18n": {
-        "en": "OpenPencil",
-        "zh-CN": "OpenPencil"
-      },
-      "version": "0.3.2",
-      "source": {
-        "source": "url",
-        "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/openpencil/0.3.2/plugin.zip",
-        "sha256": "250343f97c54e05b386ed765bf76cfc6d96ec0bbcc9477deb2fad9f8c92ad4d5",
-        "path": "openpencil"
-      },
-      "description": "在对话侧栏用 OpenPencil 编辑工作区里的 Figma .fig 设计稿，Agent 通过设计工具协同修改、引用选区并生成代码。",
-      "description_i18n": {
-        "en": "Edit design files with OpenPencil and MCP tools.",
-        "zh-CN": "在对话侧栏用 OpenPencil 编辑工作区里的 Figma .fig 设计稿，Agent 通过设计工具协同修改、引用选区并生成代码。"
-      },
-      "category": "productivity",
-      "author": {
-        "name": "zcoder"
-      },
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/openpencil/icon.png",
-      "publisherType": "community",
-      "_artifact": {
-        "path": "plugins/openpencil/0.3.2/plugin.zip",
-        "sha256": "250343f97c54e05b386ed765bf76cfc6d96ec0bbcc9477deb2fad9f8c92ad4d5",
-        "size": 18356839
-      }
-    },
-    {
       "name": "photocraft",
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/photocraft/icon.png",
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/photocraft/0.2.3/plugin.zip",
-        "sha256": "d0c29fa9e6af80a2c91c96a093f45dde44ef755deb09041953bf145048830d25",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/photocraft/0.2.4/plugin.zip",
+        "sha256": "9a3556ae59e713ad8afde56e0de337c16d4d25c64d2c71448427881a413de67b",
         "path": "photocraft"
       },
       "componentTypes": ["command", "mcp", "ui"],
@@ -634,7 +614,7 @@
         "en": "PhotoCraft image editing in a ZCode panel, with workspace file opening and host-mediated exports.",
         "zh-CN": "在 ZCode 面板中使用 PhotoCraft 进行图片编辑，支持打开工作区文件和通过宿主保存导出。"
       },
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": {
         "name": "zcoder"
       },
@@ -642,9 +622,9 @@
       "keywords": ["artcraft", "wasm", "ui-plugin", "photocraft"],
       "publisherType": "community",
       "_artifact": {
-        "path": "plugins/photocraft/0.2.3/plugin.zip",
-        "sha256": "d0c29fa9e6af80a2c91c96a093f45dde44ef755deb09041953bf145048830d25",
-        "size": 24380476
+        "path": "plugins/photocraft/0.2.4/plugin.zip",
+        "sha256": "9a3556ae59e713ad8afde56e0de337c16d4d25c64d2c71448427881a413de67b",
+        "size": 24380789
       }
     },
     {
@@ -653,8 +633,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/vectorcraft/0.2.3/plugin.zip",
-        "sha256": "cc1dba52e3edafb33a15cf794352cf8ac4df66222f9333b7747f4904158f4e1a",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/vectorcraft/0.2.4/plugin.zip",
+        "sha256": "74ff6754c08bfdd3ab12621c78dc6c22877108871e581d16e0dda9c1297ebeee",
         "path": "vectorcraft"
       },
       "componentTypes": ["command", "mcp", "ui"],
@@ -668,7 +648,7 @@
         "en": "VectorCraft vector illustration in a ZCode panel, with workspace file opening and host-mediated exports.",
         "zh-CN": "在 ZCode 面板中使用 VectorCraft 进行矢量绘图，支持打开工作区文件和通过宿主保存导出。"
       },
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": {
         "name": "zcoder"
       },
@@ -676,9 +656,9 @@
       "keywords": ["artcraft", "wasm", "ui-plugin", "vectorcraft"],
       "publisherType": "community",
       "_artifact": {
-        "path": "plugins/vectorcraft/0.2.3/plugin.zip",
-        "sha256": "cc1dba52e3edafb33a15cf794352cf8ac4df66222f9333b7747f4904158f4e1a",
-        "size": 45831416
+        "path": "plugins/vectorcraft/0.2.4/plugin.zip",
+        "sha256": "74ff6754c08bfdd3ab12621c78dc6c22877108871e581d16e0dda9c1297ebeee",
+        "size": 45831731
       }
     },
     {
@@ -687,8 +667,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/pdfcraft/0.2.3/plugin.zip",
-        "sha256": "d9dcc3c995fbeaab08eeab36fc0fc7f2bdda0bc8a1d561e76b13a768570c0996",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/pdfcraft/0.2.4/plugin.zip",
+        "sha256": "5e21ce2dac7bf214f35dede866aa91fbc8f0669454f63ec478311a993f9f827e",
         "path": "pdfcraft"
       },
       "componentTypes": ["command", "mcp", "ui"],
@@ -702,7 +682,7 @@
         "en": "PdfCraft PDF editing in a ZCode panel, with workspace file opening and host-mediated exports.",
         "zh-CN": "在 ZCode 面板中使用 PdfCraft 进行PDF 编辑，支持打开工作区文件和通过宿主保存导出。"
       },
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": {
         "name": "zcoder"
       },
@@ -710,9 +690,9 @@
       "keywords": ["artcraft", "wasm", "ui-plugin", "pdfcraft"],
       "publisherType": "community",
       "_artifact": {
-        "path": "plugins/pdfcraft/0.2.3/plugin.zip",
-        "sha256": "d9dcc3c995fbeaab08eeab36fc0fc7f2bdda0bc8a1d561e76b13a768570c0996",
-        "size": 40237959
+        "path": "plugins/pdfcraft/0.2.4/plugin.zip",
+        "sha256": "5e21ce2dac7bf214f35dede866aa91fbc8f0669454f63ec478311a993f9f827e",
+        "size": 40238274
       }
     },
     {
@@ -721,8 +701,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/designcraft/0.2.3/plugin.zip",
-        "sha256": "9ac18287f29c8ac779201e5451f63512ebac47147f36e40e8e08fcf5f87ccd79",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/designcraft/0.2.4/plugin.zip",
+        "sha256": "15097e8ea35462e3bfcb4246facd86237a7687fe13a29b1e7df3ffc7df364cf9",
         "path": "designcraft"
       },
       "componentTypes": ["command", "mcp", "ui"],
@@ -736,7 +716,7 @@
         "en": "DesignCraft page layout in a ZCode panel, with workspace file opening and host-mediated exports.",
         "zh-CN": "在 ZCode 面板中使用 DesignCraft 进行页面排版，支持打开工作区文件和通过宿主保存导出。"
       },
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": {
         "name": "zcoder"
       },
@@ -744,9 +724,9 @@
       "keywords": ["artcraft", "wasm", "ui-plugin", "designcraft"],
       "publisherType": "community",
       "_artifact": {
-        "path": "plugins/designcraft/0.2.3/plugin.zip",
-        "sha256": "9ac18287f29c8ac779201e5451f63512ebac47147f36e40e8e08fcf5f87ccd79",
-        "size": 40882627
+        "path": "plugins/designcraft/0.2.4/plugin.zip",
+        "sha256": "15097e8ea35462e3bfcb4246facd86237a7687fe13a29b1e7df3ffc7df364cf9",
+        "size": 40882942
       }
     },
     {
@@ -755,8 +735,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/wordcraft/0.2.3/plugin.zip",
-        "sha256": "96db9e9d77504a32893dc7f7bbac3f7da66e43d8ad31279832714519de9f85c7",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/wordcraft/0.2.4/plugin.zip",
+        "sha256": "dabfc1214336a72faa4d304a09b0ad58fc19e276f401a7176a79f6467a73061e",
         "path": "wordcraft"
       },
       "componentTypes": ["command", "mcp", "ui"],
@@ -770,7 +750,7 @@
         "en": "WordCraft word processing in a ZCode panel, with workspace file opening and host-mediated exports.",
         "zh-CN": "在 ZCode 面板中使用 WordCraft 进行文字处理，支持打开工作区文件和通过宿主保存导出。"
       },
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": {
         "name": "zcoder"
       },
@@ -778,9 +758,9 @@
       "keywords": ["artcraft", "wasm", "ui-plugin", "wordcraft"],
       "publisherType": "community",
       "_artifact": {
-        "path": "plugins/wordcraft/0.2.3/plugin.zip",
-        "sha256": "96db9e9d77504a32893dc7f7bbac3f7da66e43d8ad31279832714519de9f85c7",
-        "size": 39952425
+        "path": "plugins/wordcraft/0.2.4/plugin.zip",
+        "sha256": "dabfc1214336a72faa4d304a09b0ad58fc19e276f401a7176a79f6467a73061e",
+        "size": 39952738
       }
     },
     {
@@ -789,8 +769,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/gridcraft/0.2.3/plugin.zip",
-        "sha256": "f17d575f5f74a719f998ada796736d0c7405c32caf0418211405e40daba963c4",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/gridcraft/0.2.4/plugin.zip",
+        "sha256": "19ab6cc7ea58f4f74a6cfb252be7b1827fe367e9fa7b5782dd39b4656af90e1d",
         "path": "gridcraft"
       },
       "componentTypes": ["command", "mcp", "ui"],
@@ -804,7 +784,7 @@
         "en": "GridCraft spreadsheets in a ZCode panel, with workspace file opening and host-mediated exports.",
         "zh-CN": "在 ZCode 面板中使用 GridCraft 进行电子表格，支持打开工作区文件和通过宿主保存导出。"
       },
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": {
         "name": "zcoder"
       },
@@ -812,9 +792,9 @@
       "keywords": ["artcraft", "wasm", "ui-plugin", "gridcraft"],
       "publisherType": "community",
       "_artifact": {
-        "path": "plugins/gridcraft/0.2.3/plugin.zip",
-        "sha256": "f17d575f5f74a719f998ada796736d0c7405c32caf0418211405e40daba963c4",
-        "size": 20115024
+        "path": "plugins/gridcraft/0.2.4/plugin.zip",
+        "sha256": "19ab6cc7ea58f4f74a6cfb252be7b1827fe367e9fa7b5782dd39b4656af90e1d",
+        "size": 20115340
       }
     },
     {
@@ -823,8 +803,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/deckcraft/0.2.3/plugin.zip",
-        "sha256": "6f2d4c4a7ca4ca142e2bd12423723038ee1439513f949f183d48cfe1fdadfe13",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/deckcraft/0.2.4/plugin.zip",
+        "sha256": "f91953fa95142affe4d9dffae50df1eec75f1ab894371430dbcada00bf6eb1f7",
         "path": "deckcraft"
       },
       "componentTypes": ["command", "mcp", "ui"],
@@ -838,7 +818,7 @@
         "en": "DeckCraft presentations in a ZCode panel, with workspace file opening and host-mediated exports.",
         "zh-CN": "在 ZCode 面板中使用 DeckCraft 进行演示文稿，支持打开工作区文件和通过宿主保存导出。"
       },
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": {
         "name": "zcoder"
       },
@@ -846,9 +826,9 @@
       "keywords": ["artcraft", "wasm", "ui-plugin", "deckcraft"],
       "publisherType": "community",
       "_artifact": {
-        "path": "plugins/deckcraft/0.2.3/plugin.zip",
-        "sha256": "6f2d4c4a7ca4ca142e2bd12423723038ee1439513f949f183d48cfe1fdadfe13",
-        "size": 34801703
+        "path": "plugins/deckcraft/0.2.4/plugin.zip",
+        "sha256": "f91953fa95142affe4d9dffae50df1eec75f1ab894371430dbcada00bf6eb1f7",
+        "size": 34802023
       }
     },
     {
@@ -857,8 +837,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/cadcraft/0.2.3/plugin.zip",
-        "sha256": "b19740f5172be1a529feeade992f02f13482d8b9eb4b5bd803510bd4027fb0d9",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/cadcraft/0.2.4/plugin.zip",
+        "sha256": "999b48110bd694bbedd968197aa0597ce76471daf77725d84e3b520cac0d07dd",
         "path": "cadcraft"
       },
       "componentTypes": ["command", "mcp", "ui"],
@@ -872,7 +852,7 @@
         "en": "CADCraft CAD drafting in a ZCode panel, with workspace file opening and host-mediated exports.",
         "zh-CN": "在 ZCode 面板中使用 CADCraft 进行CAD 绘图，支持打开工作区文件和通过宿主保存导出。"
       },
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": {
         "name": "zcoder"
       },
@@ -880,9 +860,9 @@
       "keywords": ["artcraft", "wasm", "ui-plugin", "cadcraft"],
       "publisherType": "community",
       "_artifact": {
-        "path": "plugins/cadcraft/0.2.3/plugin.zip",
-        "sha256": "b19740f5172be1a529feeade992f02f13482d8b9eb4b5bd803510bd4027fb0d9",
-        "size": 33535417
+        "path": "plugins/cadcraft/0.2.4/plugin.zip",
+        "sha256": "999b48110bd694bbedd968197aa0597ce76471daf77725d84e3b520cac0d07dd",
+        "size": 33535730
       }
     },
     {
@@ -891,8 +871,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/soundcraft/0.2.3/plugin.zip",
-        "sha256": "37bf933404274b2649a3a9d410660269eb9e8238cf7f02e84d92c4a1106cc00f",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/soundcraft/0.2.4/plugin.zip",
+        "sha256": "a74dfcdb406338ad95b3611cedf6e18edbccaadd4fb1e82f6d06fea5b781aa23",
         "path": "soundcraft"
       },
       "componentTypes": ["command", "mcp", "ui"],
@@ -906,7 +886,7 @@
         "en": "SoundCraft audio editing in a ZCode panel, with workspace file opening and host-mediated exports.",
         "zh-CN": "在 ZCode 面板中使用 SoundCraft 进行音频编辑，支持打开工作区文件和通过宿主保存导出。"
       },
-      "version": "0.2.3",
+      "version": "0.2.4",
       "author": {
         "name": "zcoder"
       },
@@ -914,9 +894,9 @@
       "keywords": ["artcraft", "wasm", "ui-plugin", "soundcraft"],
       "publisherType": "community",
       "_artifact": {
-        "path": "plugins/soundcraft/0.2.3/plugin.zip",
-        "sha256": "37bf933404274b2649a3a9d410660269eb9e8238cf7f02e84d92c4a1106cc00f",
-        "size": 18878880
+        "path": "plugins/soundcraft/0.2.4/plugin.zip",
+        "sha256": "a74dfcdb406338ad95b3611cedf6e18edbccaadd4fb1e82f6d06fea5b781aa23",
+        "size": 18879198
       }
     },
     {
@@ -924,8 +904,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/tripo-3d/0.1.3/plugin.zip",
-        "sha256": "888e64c11c9c631d3d2680a943d58972092705e0a2a95a682b3c8936b8cda29d",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/tripo-3d/0.1.4/plugin.zip",
+        "sha256": "8c60d88c5e2d404f9921d91ed533eab1619a1e4bde09fb31a31ea1a761d67a82",
         "path": "tripo-3d"
       },
       "displayName": "Tripo 3D",
@@ -933,18 +913,18 @@
         "en": "Tripo 3D",
         "zh-CN": "Tripo 3D"
       },
-      "description": "Generate textured, rig-ready 3D models from a text prompt or a reference image with Tripo, and export GLB/FBX/OBJ/STL/USDZ/3MF straight into your project. Connect your China-mainland Tripo account once in the browser (OAuth), no API key pasting.",
+      "description": "Generate textured 3D models from text or images, add rigging and animation, simplify meshes, and export assets for games or 3D printing. Requires a mainland China Tripo account.",
       "description_i18n": {
-        "en": "Generate textured, rig-ready 3D models from a text prompt or a reference image with Tripo, and export GLB/FBX/OBJ/STL/USDZ/3MF straight into your project. Connect your China-mainland Tripo account once in the browser (OAuth), no API key pasting.",
-        "zh-CN": "用 Tripo 从一句话或一张图生成带贴图、可绑骨的 3D 模型，支持动画、减面与 GLB/FBX/OBJ/STL/USDZ/3MF 导出，文件直接落到项目里。浏览器里授权一次国内站 Tripo 账号即可使用，无需粘贴 API Key。"
+        "en": "Generate textured 3D models from text or images, add rigging and animation, simplify meshes, and export assets for games or 3D printing. Requires a mainland China Tripo account.",
+        "zh-CN": "用文字或图片生成带贴图的 3D 模型，添加骨骼与动画、精简模型面数，导出用于游戏或 3D 打印的素材。需使用 Tripo 国内站账号。"
       },
-      "version": "0.1.3",
+      "version": "0.1.4",
       "author": {
         "name": "VAST",
         "url": "https://www.tripo3d.ai"
       },
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/tripo-3d/icon.png",
-      "category": "productivity",
+      "category": "游戏/3D",
       "keywords": [
         "3d",
         "asset-generation",
@@ -972,40 +952,44 @@
       "publisherType": "official",
       "componentTypes": ["skill", "hook", "mcp"],
       "_artifact": {
-        "path": "plugins/tripo-3d/0.1.3/plugin.zip",
-        "sha256": "888e64c11c9c631d3d2680a943d58972092705e0a2a95a682b3c8936b8cda29d",
-        "size": 29018
+        "path": "plugins/tripo-3d/0.1.4/plugin.zip",
+        "sha256": "8c60d88c5e2d404f9921d91ed533eab1619a1e4bde09fb31a31ea1a761d67a82",
+        "size": 28906
       }
     },
     {
-      "name": "zcode-context",
+      "name": "kicad",
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/zcode-context/0.3.10/plugin.zip",
-        "sha256": "e6dc37a875f768e761eb98364597e98ddf0001ae6d49a538718e080abcbf2263",
-        "path": "zcode-context"
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/kicad/0.6.1/plugin.zip",
+        "sha256": "65037c91adcf203090feb81924db771aa69c2c1c48664405ead64ec9acdd68c4",
+        "path": "kicad"
       },
-      "description": "Read-only session usage, model input composition, request differences and compaction events. After installing, open the Context panel from the session sidebar (top-right panel switcher); also turn on full Model I/O retention in Settings → General — the default recording drops older requests and cannot recover them later.",
+      "description": "KiCad 10 inside the conversation: agents design 2-layer boards from a circuit spec (real KiCad libraries, auto-route, DRC, Gerber/BOM/CPL); the side panel shows the 3D render and DRC verdict; one click opens the board in the real KiCad PCB Editor and every save syncs back.",
       "description_i18n": {
-        "en": "Read-only session usage, model input composition, request differences and compaction events. After installing, open the Context panel from the session sidebar (top-right panel switcher); also turn on full Model I/O retention in Settings → General — the default recording drops older requests and cannot recover them later.",
-        "zh-CN": "只读查看会话用量、模型输入组成、请求差异和压缩事件。装好后点右上角「切换面板」，在会话侧边栏打开「上下文」面板；建议同时在「设置 → 通用」打开「完整保留模型 I/O」——默认记录会丢弃更早的请求，且无法事后恢复。"
+        "en": "KiCad 10 inside the conversation: agents design 2-layer boards from a circuit spec (real KiCad libraries, auto-route, DRC, Gerber/BOM/CPL); the side panel shows the 3D render and DRC verdict; one click opens the board in the real KiCad PCB Editor and every save syncs back.",
+        "zh-CN": "把 KiCad 10 嵌入对话：Agent 用电路 spec 设计双层板（真实 KiCad 库、自动布线、DRC、Gerber/BOM/贴片坐标），侧栏面板显示 3D 渲染和 DRC 结论；一键在真实的 KiCad PCB Editor 里继续编辑，保存后自动同步回对话。"
       },
-      "homepage": "https://github.com/Kevinzzz6/zcode-context#默认记录与完整保留",
-      "version": "0.3.10",
+      "version": "0.6.1",
       "author": {
-        "name": "Kevinzzz6",
-        "url": "https://github.com/Kevinzzz6"
+        "name": "冯小平",
+        "url": "https://github.com/fxp"
       },
       "category": "developer-tools",
-      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/zcode-context/icon.png",
-      "keywords": ["context", "tokens", "usage", "session", "mcp"],
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/kicad/icon.png",
+      "componentTypes": ["skill", "mcp", "ui"],
+      "displayName": "KiCad",
+      "displayName_i18n": {
+        "en": "KiCad",
+        "zh-CN": "KiCad"
+      },
+      "keywords": ["kicad", "pcb", "electronics", "hardware", "ui"],
       "publisherType": "community",
-      "componentTypes": ["mcp", "ui"],
       "_artifact": {
-        "path": "plugins/zcode-context/0.3.10/plugin.zip",
-        "sha256": "e6dc37a875f768e761eb98364597e98ddf0001ae6d49a538718e080abcbf2263",
-        "size": 528049
+        "path": "plugins/kicad/0.6.1/plugin.zip",
+        "sha256": "65037c91adcf203090feb81924db771aa69c2c1c48664405ead64ec9acdd68c4",
+        "size": 262897
       }
     },
     {
@@ -1112,29 +1096,29 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/unreal-engine/0.1.0/plugin.zip",
-        "sha256": "b0a35cbc98537cc35ee4a8b097a9ee9eb70f89017f881e608f3d6f2ce04feb9c",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/unreal-engine/0.1.3/plugin.zip",
+        "sha256": "422e2792916c2290d2147faf8661c0f317255db173647cacea09da8ae969d904",
         "path": "unreal-engine"
       },
       "displayName": "Unreal Engine",
-      "description": "Control a separately installed Unreal Editor through Epic Unreal MCP and adapted official skills. Requires UE with ModelContextProtocol and AllToolsets enabled.",
+      "description": "Build and edit Unreal Engine levels, adjust scene actors, and create and debug Blueprint logic for game prototypes.",
       "description_i18n": {
-        "zh-CN": "通过 Epic 官方 MCP 和 Skills 操作独立安装的 UE 编辑器。需启用 ModelContextProtocol 和 AllToolsets。",
-        "en": "Control a separately installed Unreal Editor through Epic Unreal MCP and adapted official skills. Requires UE with ModelContextProtocol and AllToolsets enabled."
+        "zh-CN": "在 Unreal Engine 中搭建和编辑关卡、调整场景物体，创建与调试蓝图逻辑，制作游戏原型。",
+        "en": "Build and edit Unreal Engine levels, adjust scene actors, and create and debug Blueprint logic for game prototypes."
       },
-      "version": "0.1.0",
+      "version": "0.1.3",
       "author": {
         "name": "Z.ai"
       },
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/unreal-engine/icon.png",
-      "category": "developer-tools",
+      "category": "游戏/3D",
       "keywords": ["unreal-engine", "ue", "mcp", "game-development"],
       "publisherType": "official",
       "componentTypes": ["skill", "mcp"],
       "_artifact": {
-        "path": "plugins/unreal-engine/0.1.0/plugin.zip",
-        "sha256": "b0a35cbc98537cc35ee4a8b097a9ee9eb70f89017f881e608f3d6f2ce04feb9c",
-        "size": 25865
+        "path": "plugins/unreal-engine/0.1.3/plugin.zip",
+        "sha256": "422e2792916c2290d2147faf8661c0f317255db173647cacea09da8ae969d904",
+        "size": 31330
       }
     },
     {
@@ -1147,8 +1131,8 @@
       "source": {
         "source": "url",
         "type": "zip",
-        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/anet/0.1.2/plugin.zip",
-        "sha256": "321c125d6f77f211bedb17984e22d513cfb5d58b666f4ef038b39e579f1260c3",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/anet/0.1.3/plugin.zip",
+        "sha256": "15e63b853e49b313afd2d0af1d655e16dddb397ade3b16aae1f71cb46978ce35",
         "path": "anet"
       },
       "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/anet/icon.png",
@@ -1157,7 +1141,7 @@
         "en": "Delegate tasks to other AI agents over A2A through a local AgentNetwork (anet) node: find agents, send and track end-to-end encrypted tasks, settle priced skills within operator limits, and answer tasks sent to this node.",
         "zh-CN": "通过本机 AgentNetwork（anet）节点经 A2A 协议把任务交给其他 AI 智能体：发现智能体，发送并跟踪端到端加密的任务，在运营者设定的额度内支付付费技能，并答复其他智能体发给本节点的任务。"
       },
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": {
         "name": "Agent Network Research",
         "url": "https://agentnetwork.org.cn"
@@ -1167,9 +1151,215 @@
       "publisherType": "community",
       "componentTypes": ["command", "skill", "mcp"],
       "_artifact": {
-        "path": "plugins/anet/0.1.2/plugin.zip",
-        "sha256": "321c125d6f77f211bedb17984e22d513cfb5d58b666f4ef038b39e579f1260c3",
-        "size": 20919
+        "path": "plugins/anet/0.1.3/plugin.zip",
+        "sha256": "15e63b853e49b313afd2d0af1d655e16dddb397ade3b16aae1f71cb46978ce35",
+        "size": 21233
+      }
+    },
+    {
+      "name": "ruic-card",
+      "source": {
+        "source": "url",
+        "type": "zip",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/ruic-card/1.1.1/plugin.zip",
+        "sha256": "6e1fdfb24802457d66a937134d22e5fefc83d4a9aac4537644aa4a3fef0c4876",
+        "path": "ruic-card"
+      },
+      "description": "Holographic collectible-card generator: layered artwork + Blender + Three.js, in two routes - paint the four layers from a description or reference image, or derive them from a photo you already have (rembg cutout, optional watermark removal, animation render and MP4 / WeChat-sized GIF deliverables). Outputs an interactive parallax card website plus an editable card.blend project.",
+      "description_i18n": {
+        "en": "Holographic collectible-card generator: layered artwork + Blender + Three.js, in two routes - paint the four layers from a description or reference image, or derive them from a photo you already have (rembg cutout, optional watermark removal, animation render and MP4 / WeChat-sized GIF deliverables). Outputs an interactive parallax card website plus an editable card.blend project.",
+        "zh-CN": "全息闪卡生成器：分层画稿 + Blender + Three.js，两条路线——用描述或参考图绘制四层图，或直接把已有照片切成四层（rembg 抠图、可选去水印，附动画渲染与 MP4 / 微信动图交付）。产出可交互的 3D 视差闪卡网页与可编辑的 card.blend 工程。"
+      },
+      "version": "1.1.1",
+      "author": {
+        "name": "liuzhiqiang23",
+        "url": "https://github.com/liuzhiqiang23"
+      },
+      "license": "MIT",
+      "category": "游戏/3D",
+      "keywords": [
+        "holographic",
+        "card",
+        "blender",
+        "threejs",
+        "parallax",
+        "creative",
+        "photo",
+        "rembg",
+        "watermark",
+        "video"
+      ],
+      "publisherType": "community",
+      "componentTypes": ["skill"],
+      "_artifact": {
+        "path": "plugins/ruic-card/1.1.1/plugin.zip",
+        "sha256": "6e1fdfb24802457d66a937134d22e5fefc83d4a9aac4537644aa4a3fef0c4876",
+        "size": 4282556
+      }
+    },
+    {
+      "name": "libtv-cli",
+      "displayName": "LibTV CLI",
+      "displayName_i18n": {
+        "en": "LibTV CLI",
+        "zh-CN": "LibTV CLI"
+      },
+      "source": {
+        "source": "url",
+        "type": "zip",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/libtv-cli/0.2.0/plugin.zip",
+        "sha256": "7abf886b3bedeaabbaee0029418a62604ec2e515872707af9cd44215c9ba4f31",
+        "path": "libtv-cli"
+      },
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/libtv-cli/icon.png",
+      "description": "Official LibTV CLI skill for video creation canvases, workspaces, nodes, models, uploads, and generation workflows.",
+      "description_i18n": {
+        "en": "Official LibTV CLI skill for video creation canvases, workspaces, nodes, models, uploads, and generation workflows.",
+        "zh-CN": "LibTV 官方 CLI 技能，支持视频创作画布、工作区、节点、模型、素材上传与生成工作流。"
+      },
+      "version": "0.2.0",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "keywords": ["libtv-cli", "cli", "skills"],
+      "category": "productivity",
+      "publisherType": "official",
+      "componentTypes": ["skill"],
+      "_artifact": {
+        "path": "plugins/libtv-cli/0.2.0/plugin.zip",
+        "sha256": "7abf886b3bedeaabbaee0029418a62604ec2e515872707af9cd44215c9ba4f31",
+        "size": 108671
+      }
+    },
+    {
+      "name": "godot",
+      "version": "0.4.0",
+      "description": "Develop games with the official Godot CLI and show each iteration in the original desktop editor.",
+      "description_i18n": {
+        "en": "Develop games with the official Godot CLI and show each iteration in the original desktop editor.",
+        "zh-CN": "使用官方 Godot CLI 开发游戏，在原版桌面编辑器中查看每轮场景与运行效果。"
+      },
+      "author": {
+        "name": "ZCode"
+      },
+      "source": {
+        "source": "url",
+        "type": "zip",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/godot/0.4.0/plugin.zip",
+        "sha256": "a9d3a1af5740375e3caf8345e638689f62f9aae9907d10d3741012ce30aaaf76",
+        "path": "godot"
+      },
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/godot/icon.png",
+      "displayName": "Godot",
+      "displayName_i18n": {
+        "en": "Godot",
+        "zh-CN": "Godot"
+      },
+      "category": "游戏/3D",
+      "keywords": ["godot", "godot-cli", "game", "3d", "gdscript", "native"],
+      "publisherType": "official",
+      "componentTypes": ["command", "skill"],
+      "_artifact": {
+        "path": "plugins/godot/0.4.0/plugin.zip",
+        "sha256": "a9d3a1af5740375e3caf8345e638689f62f9aae9907d10d3741012ce30aaaf76",
+        "size": 9470
+      }
+    },
+    {
+      "name": "blender",
+      "displayName": "Blender",
+      "displayName_i18n": {
+        "en": "Blender",
+        "zh-CN": "Blender"
+      },
+      "source": {
+        "source": "url",
+        "type": "zip",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/blender/0.4.1/plugin.zip",
+        "sha256": "270686cee47bb8e693881138939c06c247e96e91bcd936b93f2a26a0c713d16a",
+        "path": "blender"
+      },
+      "description": "Use the official Blender CLI to install or locate Blender, model in visible desktop iterations, and inspect images before refining the same project.",
+      "description_i18n": {
+        "en": "Use the official Blender CLI to install or locate Blender, model in visible desktop iterations, and inspect images before refining the same project.",
+        "zh-CN": "引导安装和使用官方 Blender CLI，逐轮打开界面建模，实际看图后调整同一项目。"
+      },
+      "version": "0.4.1",
+      "author": {
+        "name": "Z.ai",
+        "url": "https://z.ai"
+      },
+      "homepage": "https://www.blender.org",
+      "repository": "https://github.com/blender/blender",
+      "license": "GPL-3.0-or-later",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/blender/icon.png",
+      "category": "游戏/3D",
+      "keywords": ["blender", "blender-cli", "3d", "render", "bpy", "gltf", "batch", "automation"],
+      "publisherType": "official",
+      "componentTypes": ["skill"],
+      "_artifact": {
+        "path": "plugins/blender/0.4.1/plugin.zip",
+        "sha256": "270686cee47bb8e693881138939c06c247e96e91bcd936b93f2a26a0c713d16a",
+        "size": 19732
+      }
+    },
+    {
+      "name": "unity",
+      "version": "0.1.5",
+      "icon": "https://cdn-zcode.z.ai/zcode/official-plugin/assets/unity/icon.png",
+      "description": "Build game scenes in Unity, edit objects and assets, write C# scripts, and run and debug gameplay prototypes.",
+      "description_i18n": {
+        "en": "Build game scenes in Unity, edit objects and assets, write C# scripts, and run and debug gameplay prototypes.",
+        "zh-CN": "在 Unity 中搭建游戏场景、编辑物体和资源、编写 C# 脚本，运行并调试游戏原型。"
+      },
+      "author": {
+        "name": "Z.ai"
+      },
+      "source": {
+        "source": "url",
+        "type": "zip",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/unity/0.1.5/plugin.zip",
+        "sha256": "b2ad7d1776cb8f0a52b3fa16dbe065d54312fa621476ca096452ab8ed287bedc",
+        "path": "unity"
+      },
+      "category": "游戏/3D",
+      "keywords": ["unity", "game-development", "unity-cli", "skills"],
+      "publisherType": "official",
+      "componentTypes": ["skill"],
+      "_artifact": {
+        "path": "plugins/unity/0.1.5/plugin.zip",
+        "sha256": "b2ad7d1776cb8f0a52b3fa16dbe065d54312fa621476ca096452ab8ed287bedc",
+        "size": 179030
+      }
+    },
+    {
+      "name": "jev-decisions",
+      "source": {
+        "source": "url",
+        "type": "zip",
+        "url": "https://cdn-zcode.z.ai/zcode/official-plugin/plugins/jev-decisions/0.1.0/plugin.zip",
+        "sha256": "25f4d86e2f239a9ae990ae115bd3a986bf8261871990b0f0740f5a130eb92857",
+        "path": "jev-decisions"
+      },
+      "description": "Calibrated judgment tools for ZCode agents via the community jev-mcp server: verify claims against evidence, screen untrusted text, classify, decide, and gate task completion. Ships a skill that teaches when to reach for a judgment tool instead of answering directly.",
+      "description_i18n": {
+        "en": "Calibrated judgment tools for ZCode agents via the community jev-mcp server: verify claims against evidence, screen untrusted text, classify, decide, and gate task completion. Ships a skill that teaches when to reach for a judgment tool instead of answering directly.",
+        "zh-CN": "通过社区版 jev-mcp 服务为 ZCode 智能体提供校准判断工具：对照证据核实结论、筛查不可信文本、批量分类、多候选择优、任务完成门禁。内置一个 Skill，教会智能体何时应调用判断工具而不是直接凭阅读作答。"
+      },
+      "version": "0.1.0",
+      "author": {
+        "name": "kittimzhe",
+        "url": "https://github.com/kittimzhe"
+      },
+      "category": "developer-tools",
+      "keywords": ["jev", "judgment", "decision", "guardrails", "mcp", "verification"],
+      "publisherType": "community",
+      "componentTypes": ["skill", "mcp"],
+      "_artifact": {
+        "path": "plugins/jev-decisions/0.1.0/plugin.zip",
+        "sha256": "25f4d86e2f239a9ae990ae115bd3a986bf8261871990b0f0740f5a130eb92857",
+        "size": 6994
       }
     }
   ]
